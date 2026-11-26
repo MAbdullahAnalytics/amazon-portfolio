@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad's Amazon Portfolio</title>
+<meta name="description" content="Amazon PPC and account management portfolio: SKU-level profitability reviews built from Seller Central SKU Economics reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial page; a ledger receipt in the hero is the one signature element; evidence-first case cards below. */
+:root{
+  color-scheme: light;
+  --paper:#F3F5F4; --card:#FFFFFF; --ink:#13212A; --muted:#566771; --line:#D9E0E2; --accent:#0B6E75; --accent-ink:#FFFFFF;
+  --s1:#257de0; --s2:#f47230; --s3:#6a4ce2; --s4:#008a17;
+  --s1-t:#FFFFFF; --s2-t:#13212A; --s3-t:#FFFFFF; --s4-t:#FFFFFF;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0F171B; --card:#172126; --ink:#E8EEF0; --muted:#9AABB3; --line:#2A363C; --accent:#4FB6BE; --accent-ink:#0F171B;
+    --s1:#338ced; --s2:#e76624; --s3:#9887ef; --s4:#0aac23;
+    --s1-t:#0B1114; --s2-t:#0B1114; --s3-t:#0B1114; --s4-t:#0B1114;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0F171B; --card:#172126; --ink:#E8EEF0; --muted:#9AABB3; --line:#2A363C; --accent:#4FB6BE; --accent-ink:#0F171B;
+  --s1:#338ced; --s2:#e76624; --s3:#9887ef; --s4:#0aac23;
+  --s1-t:#0B1114; --s2-t:#0B1114; --s3-t:#0B1114; --s4-t:#0B1114;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+h3{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a.link{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;border-radius:6px}
+.nav a.link:hover{color:var(--ink);background:var(--line)}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.role{color:var(--accent);font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:700;margin-bottom:20px}
+.lede{font-size:1.125rem;color:var(--muted);max-width:56ch;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);font-size:.98rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+
+/* ledger receipt */
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 24px 20px;box-shadow:0 1px 0 var(--line)}
+.ledger .cap{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+.ledger h2{font-size:1.25rem;margin-bottom:16px}
+.ledger dl{margin:0}
+.ledger .row{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.ledger dt{display:flex;align-items:center;gap:8px}
+.ledger .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.ledger dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.ledger .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ledger .total{border-top:2px solid var(--ink);margin-top:8px;padding-top:12px}
+.ledger .total dt,.ledger .total dd{font-size:1.15rem;font-weight:700}
+.ledger .foot{margin-top:14px;font-size:.82rem;color:var(--muted)}
+.tb{display:flex;flex-direction:column;gap:7px}
+.tbr{display:grid;grid-template-columns:48px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:.9rem}
+.tbr .t{height:14px;background:var(--paper);border-radius:4px;overflow:hidden}
+.tbr .t i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.tbr b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:20px 20px 20px 0}
+.fact + .fact{padding-left:20px;border-left:1px solid var(--line)}
+.fact b{display:block;font:700 1.9rem/1.1 var(--display);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.fact span{color:var(--muted);font-size:.92rem;display:block}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{max-width:70ch;margin-bottom:28px}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* what I handle */
+.handle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.handle div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.handle div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.handle h3{margin-bottom:8px;font-size:1.1rem}
+.handle p{color:var(--muted);font-size:.97rem}
+
+/* chart */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.legend{display:flex;gap:8px 20px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:block}
+.toggle{display:inline-flex;border:1.5px solid var(--accent);border-radius:8px;overflow:hidden}
+.toggle button{font:600 .88rem var(--body);padding:8px 14px;background:transparent;color:var(--accent);border:0;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.group-label{font-size:.85rem;font-weight:600;color:var(--muted);margin:18px 0 6px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.brow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:3px 0;border-radius:6px}
+.brow:hover,.brow:focus-visible{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.blabel{font-size:.9rem;line-height:1.25}
+.blabel b{display:block;font-weight:600}
+.blabel span{color:var(--muted);font-size:.82rem}
+.track{display:flex;gap:2px;height:32px}
+.seg{display:flex;align-items:center;justify-content:center;font:600 .78rem var(--body);font-variant-numeric:tabular-nums;border-radius:4px;min-width:2px;overflow:hidden}
+.s1{background:var(--s1);color:var(--s1-t)} .s2{background:var(--s2);color:var(--s2-t)} .s3{background:var(--s3);color:var(--s3-t)} .s4{background:var(--s4);color:var(--s4-t)}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);padding:10px 12px;border-radius:8px;font-size:.84rem;line-height:1.45;max-width:260px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none}
+.tip b{display:block;margin-bottom:4px}
+.tip .tr{display:flex;justify-content:space-between;gap:18px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.82rem}
+.chart-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.insights p{color:var(--muted)}
+.insights b{display:block;color:var(--ink);font-family:var(--display);font-size:1.05rem;margin-bottom:6px;font-weight:600}
+
+/* cases */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font:600 .9rem var(--body);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cases{display:flex;flex-direction:column;gap:24px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.case-head{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.pimg{width:84px;height:84px;flex:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.tier{font-weight:600;color:var(--ink);padding:2px 10px;border-radius:999px;border:1.5px solid var(--line)}
+.case-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px;align-items:start;margin-top:22px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot img{width:100%;height:auto}
+.shot-cap{font-size:.8rem;color:var(--muted);margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 20px}
+.kpis div{border-left:3px solid var(--line);padding-left:12px}
+.kpis div.hl{border-left-color:var(--s4)}
+.kpis dt{font-size:.82rem;color:var(--muted)}
+.kpis dd{margin:0;font:700 1.35rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.case h4{margin-bottom:6px}
+.case ul.pts{margin:0 0 14px;padding-left:18px}
+.case ul.pts li{margin-bottom:6px;color:var(--ink)}
+.next{font-size:.96rem;padding:12px 14px;background:var(--paper);border-radius:8px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-size:.8rem;padding:4px 10px;border-radius:6px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+
+.kw-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-bottom:24px}
+.kw-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}
+.kw-card h3{margin-bottom:8px}
+.kw-card > p{color:var(--muted);margin-bottom:14px}
+.kw-card .shot{margin:4px 0 0}
+.kw-defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:16px 0 0}
+.kw-defs div{border-left:3px solid var(--line);padding-left:12px}
+.kw-defs dt{font-weight:600}
+.kw-defs dd{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+.kw-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:22px}
+.kw-notes b{display:block;font-family:var(--display);font-size:1.02rem;font-weight:600;margin-bottom:4px}
+.kw-notes p{color:var(--muted)}
+/* how */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.how div{border-top:2px solid var(--ink);padding-top:12px}
+.how p{color:var(--muted);margin-top:4px}
+.data-note{margin-top:28px;font-size:.92rem;color:var(--muted);max-width:80ch}
+.data-note b{color:var(--ink)}
+
+/* contact */
+.contact{padding-bottom:72px}
+.contact-box{border-top:2px solid var(--ink);padding-top:20px;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.contact-box ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.85rem}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw);width:96vw}
+dialog::backdrop{background:rgba(5,10,12,.78)}
+dialog .lb{background:var(--card);border-radius:10px;padding:12px}
+dialog img{width:100%;height:auto;border-radius:6px;background:#fff}
+dialog .lb-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
+dialog .lb-bar span{font-weight:600}
+dialog button{font:600 .9rem var(--body);padding:8px 14px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+
+@media (max-width:860px){
+  .kw-grid,.kw-defs,.kw-notes{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .handle,.insights,.how{grid-template-columns:1fr}
+  .handle div,.handle div:not(:nth-child(3n+1)){padding:20px 0;border-left:0}
+  .case-cols{grid-template-columns:1fr;gap:20px}
+  .nav ul{display:none}
+}
+@media (max-width:700px){
+  dialog .lb{overflow:auto;max-height:92vh}
+  dialog img{width:auto;max-width:none;min-width:900px}
+}
+@media (max-width:520px){
+  .brow{grid-template-columns:1fr;gap:4px}
+  .blabel b,.blabel span{display:inline}
+  .blabel span::before{content:" · "}
+  .panel,.case{padding:16px}
+  .case-head{align-items:flex-start}
+  .pimg{width:64px;height:64px}
+  .kpis dd{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Muhammad</a>
+    <nav aria-label="Sections"><ul>
+      <li><a class="link" href="#results">Results</a></li>
+      <li><a class="link" href="#case-studies">Case studies</a></li>
+      <li><a class="link" href="#keyword-research">Keyword research</a></li>
+      <li><a class="link" href="#handle">What I handle</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="role">Amazon PPC &amp; Account Manager</p>
+        <h1>I run Amazon accounts by what each SKU keeps after fees, ads and product cost.</h1>
+        <p class="lede">I find and launch products, manage inventory and suppliers, and run PPC. Every decision gets checked against the Seller Central SKU Economics report, so growth in sales never hides a thin margin.</p>
+        <div class="cta">
+          <a class="btn primary" href="#case-studies">See the 11 case studies</a>
+          <a class="btn ghost" href="#results">Jump to the numbers</a>
+        </div>
+      </div>
+      <aside class="ledger" aria-label="TACOS by SKU">
+        <p class="cap">11 SKUs from Seller Central SKU Economics</p>
+        <h2>Ad efficiency by SKU</h2>
+        <div class="tb" id="tacosbars"></div>
+        <p class="foot">TACOS is Sponsored Products spend divided by total sales. Lower means ads cost less per dollar of sales.</p>
+      </aside>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="results">
+    <div class="sec-head">
+      <h2>Where the money goes, SKU by SKU</h2>
+      <p>Eleven SKUs, each broken into Amazon fees, ad spend, product cost and what was left. Hover or tap a row for dollar amounts.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-top">
+        <ul class="legend" id="legend"></ul>
+        <div class="toggle" role="group" aria-label="Chart or table">
+          <button type="button" id="btn-chart" aria-pressed="true">Chart</button>
+          <button type="button" id="btn-table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div id="chartview"></div>
+      <div id="tableview" class="tablewrap" hidden></div>
+      <p class="chart-note">Share of net sales. Net proceeds is net sales minus Amazon charges (fees and ads) minus off-Amazon cost, as the report labels it. It is not accounting profit. Bars use net sales as the base, so ad spend here differs slightly from TACOS, which divides by total sales.</p>
+    </div>
+    <div class="insights" id="insights"></div>
+  </section>
+
+  <section id="case-studies">
+    <div class="sec-head">
+      <h2>Case studies</h2>
+      <p>Each card pairs the product with its SKU Economics dashboard and the read I took from it. Select a dashboard to enlarge it. TACOS is Sponsored Products spend divided by total sales.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter case studies">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All 11</button>
+      <button class="chip" type="button" data-f="Top-tier" aria-pressed="false">Top-tier (5)</button>
+      <button class="chip" type="button" data-f="Mid-level" aria-pressed="false">Mid-level (6)</button>
+    </div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <section id="keyword-research">
+    <div class="sec-head">
+      <h2>Keyword research dashboard</h2>
+      <p>An Excel workbook I built to choose which keywords are worth targeting. It starts from nine competing listings, keeps only the keywords several of them rank for, and shows who owns each one. This example is for ankle braces on amazon.com.</p>
+    </div>
+    <div class="kw-grid">
+      <article class="kw-card">
+        <h3>Set the filters and size the market</h3>
+        <p>The yellow cells are the inputs: market (amazon.com), minimum search volume (500) and minimum relevancy (4). A keyword stays on the sheet only if it clears 500 searches and at least four of the nine competitors rank for it. That leaves 101 keywords and 424,281 total search volume. The head term "ankle brace" alone is 183,500 of that, about 43%, so the rest of the opportunity sits in longer phrases.</p>
+        <button class="shot" type="button" data-src="images/kw-controls.png" data-title="Keyword research: filters and market summary" aria-label="Enlarge the filters and market summary"><img src="images/kw-controls.png" alt="Keyword research sheet header showing total search volume 424,281, 101 keywords, market amazon.com, minimum search volume 500, relevancy 4 or higher, and two small tables counting competitors by coverage band"></button>
+        <p style="margin-top:14px">The two small tables on the right count how many of the nine competitors fall into each coverage band at each rank tier. Seven of nine reach 80 to 100% of the volume somewhere in the top 45, but in the top 4, seven of nine hold under 40%.</p>
+      </article>
+      <article class="kw-card">
+        <h3>See who owns the demand</h3>
+        <p>For each competitor listing, the block shows the share of total search volume it reaches in the top 45, top 12 and top 4 results, how many keywords that is, and their combined volume.</p>
+        <button class="shot" type="button" data-src="images/kw-competitors.png" data-title="Keyword research: competitor coverage by rank tier" aria-label="Enlarge the competitor coverage block"><img src="images/kw-competitors.png" alt="Competitor coverage by rank tier: share of total search volume, number of keywords and total search volume for the top 45, top 12 and top 4 positions"></button>
+        <p style="margin-top:14px">All four listings shown reach 89 to 96% of the volume in the top 45. In the top 4, two stand apart: B09NXNXVX8 holds 56% across 14 keywords and B01LXRMR2F holds 54% across 24. The other two hold 13% and 2%. Those two are the listings to study for what wins the top of page one.</p>
+      </article>
+    </div>
+    <article class="kw-card">
+      <h3>Rank each keyword by demand, relevance and difficulty</h3>
+      <p>Every kept keyword gets one row, sorted by relevancy and then search volume.</p>
+      <button class="shot" type="button" data-src="images/kw-table.png" data-title="Keyword research: keyword table" aria-label="Enlarge the keyword table"><img src="images/kw-table.png" alt="Keyword table with search volume, relevancy at top 45, top 12 and top 4, repetition, volume share, 30-day trend, CPR, title density and each competitor's rank for the keyword"></button>
+      <dl class="kw-defs">
+        <div><dt>Search Volume</dt><dd>Estimated searches for the keyword. Shading marks the biggest terms.</dd></div>
+        <div><dt>Relevancy Top 45, 12, 4</dt><dd>How many of the nine competitors rank for the keyword in each tier. "ankle brace" reads 9, 7, 2: all nine in the top 45, seven in the top 12, two in the top 4.</dd></div>
+        <div><dt>N.O. Repetition</dt><dd>How many keywords in the list contain this phrase, which marks the root terms. "ankle brace" appears in 53.</dd></div>
+        <div><dt>SV/Max</dt><dd>The keyword's volume as a share of the largest keyword on the sheet.</dd></div>
+        <div><dt>Search Volume Trend (30 days)</dt><dd>Recent change in volume, so rising and falling terms stand out.</dd></div>
+        <div><dt>CPR</dt><dd>The research tool's ranking-difficulty estimate. Higher means harder to reach page one.</dd></div>
+        <div><dt>Title Density</dt><dd>How many listings carry the exact keyword in their title. Higher means more competition.</dd></div>
+        <div><dt>ASIN columns</dt><dd>Each competitor's organic rank for the keyword. Darker purple is a higher rank: a 3 is dark, a 42 is white.</dd></div>
+      </dl>
+      <div class="kw-notes">
+        <div><b>Big terms cost more to win</b><p>"ankle brace" has 183,500 searches, a CPR of 4,000 and a title density of 253. "plus size ankle brace" (885 searches, CPR 314, density 12) and "running ankle brace" (799 searches, CPR 572, density 11) are far cheaper to enter.</p></div>
+        <div><b>Spanish-language demand shows up</b><p>"tobilleras para hombre" has 3,023 searches, a CPR of 177 (the lowest in the rows shown) and a title density of 28.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="handle">
+    <div class="sec-head">
+      <h2>What I handle</h2>
+      <p>The work behind the numbers, from the first product decision to the monthly review.</p>
+    </div>
+    <div class="handle">
+      <div><h3>PPC campaigns</h3><p>Campaign structure, keywords and search terms, bids and budgets, with spend judged against what the SKU keeps.</p></div>
+      <div><h3>Product hunting and launches</h3><p>Finding products worth selling, checking fees and margin before buying, and launching listings.</p></div>
+      <div><h3>Inventory management</h3><p>Restock timing, storage and aged-inventory fees, and keeping best sellers in stock.</p></div>
+      <div><h3>Supplier management</h3><p>Sourcing, pricing and follow-up with suppliers, so product cost feeds the margin math accurately.</p></div>
+      <div><h3>Account performance</h3><p>Listing health, returns, fee changes and the cost stack behind every SKU.</p></div>
+      <div><h3>Reporting</h3><p>SKU-level profit reviews that show what the data supports and what still needs checking.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head"><h2>How I work</h2></div>
+    <div class="how">
+      <div><h3>Diagnose before scaling</h3><p>Sales alone does not say whether an item is worth more spend. I check net sales, Amazon charges, off-Amazon cost and net proceeds first.</p></div>
+      <div><h3>Compare like with like</h3><p>I confirm reporting windows before comparing SKUs or calculating change.</p></div>
+      <div><h3>Review the whole cost stack</h3><p>Fulfillment, referral, advertising, storage, inbound transport and product cost each get a look.</p></div>
+      <div><h3>Separate findings from hypotheses</h3><p>I report what the dashboard shows, and mark what I would check next as a next step.</p></div>
+    </div>
+    <p class="data-note"><b>About this data.</b> Every screenshot is from Amazon Seller Central's SKU Economics report, last updated July 7, 2023. Windows are either the last six months (Jan–Jun 2023) or a custom range, so SKUs are compared, not added together. ASINs and FNSKUs are removed from every SKU Economics image. The keyword sheet shows competitor ASINs, which are public listings.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sec-head"><h2>Contact</h2></div>
+    <div class="contact-box" id="contactbox"></div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">Muhammad · Amazon PPC &amp; Account Management portfolio</div></footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<dialog id="lb" aria-label="Dashboard preview">
+  <div class="lb"><div class="lb-bar"><span id="lb-title"></span><button type="button" id="lb-close">Close</button></div><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+/* Fill these in to show contact links. Empty values stay hidden. */
+const CONTACT = { email:"", linkedin:"", upwork:"", github:"" };
+
+const DATA = [{"id": "a", "tier": "Top-tier", "window": "Jan\u2013Jun 2023", "sales": 88815.57, "netSales": 87956.0, "units": 4443, "returned": 43, "avgPrice": 19.99, "amazon": 47942.34, "ads": 7592.9, "fees": 40349.44, "offAmazon": 26791.29, "misc": 0, "np": 13222.37, "pFees": 45.9, "pAds": 8.6, "pCost": 30.5, "pNp": 15.0, "tacos": 8.5, "margin": 14.9, "acos": null}, {"id": "b", "tier": "Top-tier", "window": "Jan\u2013Jun 2023", "sales": 33770.95, "netSales": 33561.08, "units": 2107, "returned": 13, "avgPrice": 16.03, "amazon": 17509.86, "ads": 2277.1, "fees": 15232.76, "offAmazon": 6953.1, "misc": 0, "np": 9098.12, "pFees": 45.4, "pAds": 6.8, "pCost": 20.7, "pNp": 27.1, "tacos": 6.7, "margin": 26.9, "acos": null}, {"id": "c", "tier": "Top-tier", "window": "Jan\u2013Jun 2023", "sales": 33866.87, "netSales": 33555.11, "units": 2613, "returned": 24, "avgPrice": 12.96, "amazon": 20864.4, "ads": 2856.14, "fees": 18008.26, "offAmazon": 6793.8, "misc": 0, "np": 5896.91, "pFees": 53.7, "pAds": 8.5, "pCost": 20.2, "pNp": 17.6, "tacos": 8.4, "margin": 17.4, "acos": null}, {"id": "d", "tier": "Top-tier", "window": "Jan\u2013Jun 2023", "sales": 23685.37, "netSales": 23565.46, "units": 1865, "returned": 9, "avgPrice": 12.7, "amazon": 9411.49, "ads": 894.77, "fees": 8516.72, "offAmazon": 6676.7, "misc": 0, "np": 7477.27, "pFees": 36.1, "pAds": 3.8, "pCost": 28.3, "pNp": 31.7, "tacos": 3.8, "margin": 31.6, "acos": null}, {"id": "e", "tier": "Top-tier", "window": "Oct 2022\u2013Apr 2023", "sales": 31633.17, "netSales": 31188.48, "units": 2183, "returned": 31, "avgPrice": 14.49, "amazon": 17298.1, "ads": 1854.99, "fees": 15443.11, "offAmazon": 6549.0, "misc": 0, "np": 7341.38, "pFees": 49.5, "pAds": 5.9, "pCost": 21.0, "pNp": 23.5, "tacos": 5.9, "margin": 23.2, "acos": null}, {"id": "m1", "tier": "Mid-level", "window": "Jan\u2013Jun 2023", "sales": 8439.37, "netSales": 8334.44, "units": 563, "returned": 7, "avgPrice": 14.99, "amazon": 3664.75, "ads": 432.03, "fees": 3232.72, "offAmazon": 1964.87, "misc": 0, "np": 2704.82, "pFees": 38.8, "pAds": 5.2, "pCost": 23.6, "pNp": 32.5, "tacos": 5.1, "margin": 32.1, "acos": null}, {"id": "m2", "tier": "Mid-level", "window": "Jan\u2013Jun 2023", "sales": 20513.16, "netSales": 20176.49, "units": 684, "returned": 13, "avgPrice": 29.99, "amazon": 4380.15, "ads": 1341.29, "fees": 3038.86, "offAmazon": 12339.36, "misc": 7182.0, "np": 3456.98, "pFees": 15.1, "pAds": 6.6, "pCost": 61.2, "pNp": 17.1, "tacos": 6.5, "margin": 16.9, "acos": null}, {"id": "m3", "tier": "Mid-level", "window": "Jan\u2013Jun 2023", "sales": 4295.63, "netSales": 4275.64, "units": 237, "returned": 1, "avgPrice": 18.13, "amazon": 2278.52, "ads": 286.08, "fees": 1992.44, "offAmazon": 938.52, "misc": 0, "np": 1058.6, "pFees": 46.6, "pAds": 6.7, "pCost": 22.0, "pNp": 24.8, "tacos": 6.7, "margin": 24.6, "acos": null}, {"id": "m4", "tier": "Mid-level", "window": "Oct 2022\u2013Mar 2023", "sales": 7050.29, "netSales": 7015.31, "units": 370, "returned": 2, "avgPrice": 19.05, "amazon": 3640.85, "ads": 338.4, "fees": 3302.45, "offAmazon": 2945.2, "misc": 0, "np": 429.26, "pFees": 47.1, "pAds": 4.8, "pCost": 42.0, "pNp": 6.1, "tacos": 4.8, "margin": 6.1, "acos": null}, {"id": "m5", "tier": "Mid-level", "window": "Jan\u2013Jun 2023", "sales": 7288.29, "netSales": 7252.32, "units": 462, "returned": 3, "avgPrice": 15.78, "amazon": 5437.53, "ads": 1505.26, "fees": 3932.27, "offAmazon": 1081.08, "misc": 0, "np": 733.71, "pFees": 54.2, "pAds": 20.8, "pCost": 14.9, "pNp": 10.1, "tacos": 20.7, "margin": 10.1, "acos": null}, {"id": "m6", "tier": "Mid-level", "window": "Jan\u2013Jun 2023", "sales": 2338.29, "netSales": 2310.31, "units": 171, "returned": 2, "avgPrice": 13.67, "amazon": 1447.98, "ads": 279.8, "fees": 1168.18, "offAmazon": 509.58, "misc": 0, "np": 352.75, "pFees": 50.6, "pAds": 12.1, "pCost": 22.1, "pNp": 15.3, "tacos": 12.0, "margin": 15.1, "acos": null}];
+const NAMES = {a:"SKU A",b:"SKU B",c:"SKU C",d:"SKU D",e:"SKU E",m1:"SKU 1",m2:"SKU 2",m3:"SKU 3",m4:"SKU 4",m5:"SKU 5",m6:"SKU 6"};
+const CASES = {
+ a:{h:"$88.8K in six months on the top SKU, with $13.2K in net proceeds",
+    pts:["4,443 units sold at a $19.99 average price, with 43 returned (1.0%).","Amazon charges took 54.5% of net sales. Fulfillment was the largest line at $24.8K.","Sponsored Products spend was $7.6K, a TACOS of 8.5%.","Monthly sales climb through the window and peak in May, and net proceeds stay positive every month."],
+    next:"At this volume, one point of net sales is worth about $880. Fee tracking and ad efficiency pay back fastest here.",
+    tags:["SKU Economics","FBA fees","Sponsored Products","Margin analysis"]},
+ b:{h:"$33.8K in sales and 27% of net sales kept",
+    pts:["2,107 units at $16.03, with 13 returned.","Amazon charges were 52% of net sales. Ads cost $2.3K, a TACOS of 6.7%.","Sales dip from February to May, then June is the strongest month in the window."],
+    next:"Check what drove the February to May dip and the June lift, then match ad budget to the stronger months.",
+    tags:["SKU Economics","FBA fees","Sponsored Products","Trend review"]},
+ c:{h:"$33.9K in sales on a $12.96 item, where fulfillment fees set the margin",
+    pts:["2,613 units at a $12.96 average price, the second-highest unit count in the set.","Fulfillment fees of $14.2K are 42% of net sales. Ads add $2.9K, a TACOS of 8.4%.","Sales peak in May and net proceeds are near zero in January."],
+    next:"With a low price point, per-unit fees carry the margin. Review price and ad spend before pushing more volume.",
+    tags:["SKU Economics","FBA fees","Pricing","Sponsored Products"]},
+ d:{h:"$23.7K in sales and the best margin among top-tier SKUs, 31.7% kept",
+    pts:["1,865 units at $12.70, with 9 returned.","TACOS was just 3.8%, the lowest in the top-tier group.","Amazon charges were 39.9% of net sales, also the lowest in the group.","Sales hold steady across all six months with a lift in March."],
+    next:"This is the reference SKU for what a healthy cost stack looks like. I would compare the others to it.",
+    tags:["SKU Economics","Margin analysis","Ad efficiency","Benchmarking"]},
+ e:{h:"$31.6K in sales from October 2022 to April 2023, with 23.5% kept",
+    pts:["2,183 units at $14.49, with 31 returned.","Fulfillment fees were 39% of net sales. Ads cost $1.9K, a TACOS of 5.9%.","Monthly sales step down from the start of the window, and March net proceeds fall to about zero.","Storage fees of $352 are the highest in the set."],
+    next:"On a slowing SKU, inventory levels matter. I would review stock on hand against the current sales pace.",
+    tags:["SKU Economics","Inventory","Storage fees","Trend review"]},
+ m1:{h:"$8.4K in sales and 32.5% of net sales kept, the highest share in the set",
+    pts:["563 units at $14.99, with 7 returned.","TACOS was 5.1%.","Sales taper from January to May, and no June sales appear in the chart."],
+    next:"Check stock status, listing health and ad coverage for June.",
+    tags:["SKU Economics","Listing health","Inventory"]},
+ m2:{h:"$20.5K in sales on a merchant-fulfilled HAZMAT item, where shipping is the main cost",
+    pts:["684 units at $29.99, the highest average price in the set.","Shipping averaged about $10.50 an order. Miscellaneous cost of $7.2K is 36% of net sales.","Product and shipping cost together take 61% of net sales. Amazon charges are only 22% because there is no FBA fee.","Sales are highest in January, then settle at a lower, steady level."],
+    next:"Compare carrier rates and the price point against that $10.50 shipping average.",
+    tags:["SKU Economics","FBM","HAZMAT","Shipping cost"]},
+ m3:{h:"$4.3K in sales, with 24.8% of net sales kept",
+    pts:["237 units at $18.13, with 1 returned.","Monthly storage fees and a small aged-inventory surcharge ($3) appear in the fee list.","Sales ease from January to May, then rebound in June."],
+    next:"Watch inventory age and plan restocks so the surcharge does not grow.",
+    tags:["SKU Economics","Inventory","Aged inventory fees"]},
+ m4:{h:"$7.1K in sales, but only 6.1% kept after fees and product cost",
+    pts:["370 units at $19.05 from October 2022 to March 2023.","Amazon charges are 52% of net sales and product cost is 42%.","March shows costs above sales, so net proceeds turn negative that month.","Storage fees of $217 are the second highest in the set."],
+    next:"Review price, product cost and inventory levels before putting more ad spend behind it.",
+    tags:["SKU Economics","Cost of goods","Storage fees","Pricing"]},
+ m5:{h:"$7.3K in sales with a TACOS of 20.7%",
+    pts:["462 units at $15.78, with 3 returned.","Amazon charges are 75% of net sales. Ads of $1.5K are the second-largest charge after fulfillment.","Net proceeds sit near or below zero from January to April, then turn positive in May and June."],
+    next:"Tighten targeting, cut non-converting search terms, and track whether net proceeds hold as ad share comes down.",
+    tags:["SKU Economics","Sponsored Products","Search terms","Ad efficiency"]},
+ m6:{h:"$2.3K in sales, with 15.3% of net sales kept",
+    pts:["171 units at $13.67, with 2 returned.","TACOS was 12.0% on a small base.","May shows almost no sales."],
+    next:"Check availability in May and whether the ad share is justified at this volume.",
+    tags:["SKU Economics","Sponsored Products","Inventory"]}
+};
+const fmt0 = n => "$" + Math.round(n).toLocaleString("en-US");
+const fmt1 = n => n.toFixed(1) + "%";
+const kfmt = n => "$" + (n/1000).toFixed(1) + "K";
+const SER = [
+  {k:"fees", p:"pFees", c:"s1", n:"Amazon fees (excluding ads)"},
+  {k:"ads", p:"pAds", c:"s2", n:"Ad spend (Sponsored Products)"},
+  {k:"offAmazon", p:"pCost", c:"s3", n:"Product and shipping cost"},
+  {k:"np", p:"pNp", c:"s4", n:"Net proceeds"}
+];
+const byId = Object.fromEntries(DATA.map(d=>[d.id,d]));
+
+// hero: TACOS by SKU
+(function(){
+  const rows = DATA.slice().sort((x,y)=>x.tacos-y.tacos), max = Math.max(...rows.map(r=>r.tacos));
+  document.getElementById("tacosbars").innerHTML = rows.map(r=>`<div class="tbr"><span>${NAMES[r.id]}</span><div class="t"><i style="width:${(r.tacos/max*100).toFixed(1)}%"></i></div><b>${fmt1(r.tacos)}</b></div>`).join("");
+})();
+
+// facts
+(function(){
+  const ads = DATA.map(d=>d.pAds), top = byId.a;
+  const items = [
+    [String(DATA.length), "SKUs reviewed across two tiers"],
+    [kfmt(top.sales), "sales on the top SKU in six months"],
+    [top.units.toLocaleString("en-US"), "units sold on that SKU"],
+    [Math.min(...DATA.map(d=>d.tacos)).toFixed(1)+"–"+Math.max(...DATA.map(d=>d.tacos)).toFixed(1)+"%", "TACOS across the set (ad spend ÷ total sales)"]
+  ];
+  document.getElementById("facts").innerHTML = items.map(i=>`<div class="fact"><b>${i[0]}</b><span>${i[1]}</span></div>`).join("");
+})();
+
+// legend
+document.getElementById("legend").innerHTML = SER.map(s=>`<li><i class="${s.c}"></i>${s.n}</li>`).join("");
+
+// chart
+const tip = document.getElementById("tip");
+function tipHTML(d){
+  return `<b>${NAMES[d.id]} · ${d.window}</b>` + SER.map(s=>`<div class="tr"><span>${s.n.replace(' (excluding ads)','').replace(' (Sponsored Products)','')}</span><span>${fmt0(d[s.k])} · ${fmt1(d[s.p])}</span></div>`).join("") + `<div class="tr"><span>Net sales</span><span>${fmt0(d.netSales)}</span></div>`;
+}
+function showTip(html, x, y){
+  tip.innerHTML = html; tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = Math.min(x + 14, window.innerWidth - w - 8); let top = y + 14;
+  if (top + h > window.innerHeight - 8) top = y - h - 14;
+  tip.style.left = Math.max(8,left) + "px"; tip.style.top = Math.max(8,top) + "px";
+}
+function renderChart(){
+  const groups = ["Top-tier","Mid-level"];
+  document.getElementById("chartview").innerHTML = groups.map(g=>{
+    const rows = DATA.filter(d=>d.tier===g).map(d=>{
+      const segs = SER.map(s=>{ const v = d[s.p]; return `<div class="seg ${s.c}" style="flex:${v} 1 0" aria-hidden="true">${v>=6?fmt1(v):""}</div>`; }).join("");
+      return `<div class="brow" tabindex="0" data-id="${d.id}" role="img" aria-label="${NAMES[d.id]}: ${SER.map(s=>s.n+" "+fmt1(d[s.p])).join(", ")} of net sales"><div class="blabel"><b>${NAMES[d.id]}</b><span>${fmt0(d.netSales)} net sales</span></div><div class="track">${segs}</div></div>`;
+    }).join("");
+    return `<p class="group-label">${g} SKUs</p><div class="bars">${rows}</div>`;
+  }).join("");
+  document.querySelectorAll(".brow").forEach(r=>{
+    const d = byId[r.dataset.id];
+    r.addEventListener("mousemove", e=>showTip(tipHTML(d), e.clientX, e.clientY));
+    r.addEventListener("mouseleave", ()=>tip.style.display="none");
+    r.addEventListener("focus", ()=>{const b=r.getBoundingClientRect(); showTip(tipHTML(d), b.left+40, b.bottom-10);});
+    r.addEventListener("blur", ()=>tip.style.display="none");
+    r.addEventListener("click", e=>showTip(tipHTML(d), e.clientX, e.clientY));
+  });
+}
+function renderTable(){
+  document.getElementById("tableview").innerHTML = `<table><thead><tr><th>SKU</th><th>Window</th><th>Net sales</th><th>Amazon fees (excl. ads)</th><th>Ads</th><th>Product and shipping</th><th>Net proceeds</th><th>Kept</th><th>TACOS</th></tr></thead><tbody>` +
+    DATA.map(d=>`<tr><td>${NAMES[d.id]}</td><td>${d.window}</td><td>${fmt0(d.netSales)}</td><td>${fmt0(d.fees)}</td><td>${fmt0(d.ads)}</td><td>${fmt0(d.offAmazon)}</td><td>${fmt0(d.np)}</td><td>${fmt1(d.pNp)}</td><td>${fmt1(d.tacos)}</td></tr>`).join("") + `</tbody></table>`;
+}
+renderChart(); renderTable();
+const bc = document.getElementById("btn-chart"), bt = document.getElementById("btn-table");
+function setView(t){
+  document.getElementById("chartview").hidden = t; document.getElementById("tableview").hidden = !t;
+  bc.setAttribute("aria-pressed", String(!t)); bt.setAttribute("aria-pressed", String(t)); tip.style.display="none";
+}
+bc.onclick = ()=>setView(false); bt.onclick = ()=>setView(true);
+
+// insights
+(function(){
+  const fba = DATA.filter(d=>d.id!=="m2").map(d=>d.pFees);
+  const items = [
+    ["Fees are the biggest line on FBA items", `Amazon fees excluding ads take ${Math.round(Math.min(...fba))}–${Math.round(Math.max(...fba))}% of net sales on the ten FBA-fulfilled SKUs. Ad spend adds a TACOS of ${Math.min(...DATA.map(d=>d.tacos)).toFixed(1)}–${Math.max(...DATA.map(d=>d.tacos)).toFixed(1)}% on top.`],
+    ["Volume does not decide margin", `The top SKU by sales keeps ${fmt1(byId.a.pNp)} of net sales. SKU D, at about a quarter of the sales, keeps ${fmt1(byId.d.pNp)}.`],
+    ["Cost structure changes by fulfillment method", `SKU 2 ships merchant-fulfilled because it is HAZMAT. Product and shipping cost take ${Math.round(byId.m2.pCost)}% of its net sales, while Amazon fees excluding ads take ${Math.round(byId.m2.pFees)}%.`]
+  ];
+  document.getElementById("insights").innerHTML = items.map(i=>`<div><b>${i[0]}</b><p>${i[1]}</p></div>`).join("");
+})();
+
+// cases
+function renderCases(f){
+  document.getElementById("cases").innerHTML = DATA.filter(d=>f==="all"||d.tier===f).map(d=>{
+    const c = CASES[d.id], n = NAMES[d.id];
+    const keptHl = d.pNp >= 25 ? " hl" : "";
+    return `<article class="case" id="case-${d.id}">
+      <header class="case-head"><div class="pimg"><img src="images/${d.id}-product.jpg" alt="Product photo for ${n}" onerror="this.parentNode.style.display='none'"></div>
+      <div><p class="meta"><span class="tier">${d.tier}</span><span>${n}</span><span>${d.window}</span></p><h3>${c.h}</h3></div></header>
+      <div class="case-body">
+        <button class="shot" type="button" data-src="images/${d.id}-dashboard.jpg" data-title="${n} · ${d.window}" aria-label="Enlarge the ${n} dashboard"><img src="images/${d.id}-dashboard.jpg" alt="SKU Economics dashboard for ${n}: monthly sales, total cost and net proceeds, with the fee breakdown on the right"></button>
+        <p class="shot-cap">Amazon Seller Central, SKU Economics. Select to enlarge.</p>
+        <div class="case-cols">
+          <div>
+            <dl class="kpis">
+              <div><dt>Sales</dt><dd>${fmt0(d.sales)}</dd></div>
+              <div><dt>Units sold</dt><dd>${d.units.toLocaleString("en-US")}</dd></div>
+              <div class="hl"><dt>Net proceeds</dt><dd>${fmt0(d.np)}</dd></div>
+              <div class="${keptHl.trim()}"><dt>Kept of net sales</dt><dd>${fmt1(d.pNp)}</dd></div>
+              <div><dt>TACOS</dt><dd>${fmt1(d.tacos)}</dd></div>
+              ${d.acos!=null ? `<div><dt>ACOS</dt><dd>${fmt1(d.acos)}</dd></div>` : `<div><dt>Amazon charges</dt><dd>${fmt1(d.amazon/d.netSales*100)}</dd></div>`}
+            </dl>
+            <ul class="tags">${c.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
+          </div>
+          <div>
+            <h4>What stands out</h4>
+            <ul class="pts">${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+            <p class="next"><strong>What I would check next.</strong> ${c.next}</p>
+          </div>
+        </div>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll(".shot").forEach(b=>b.addEventListener("click",()=>openLb(b.dataset.src,b.dataset.title)));
+}
+renderCases("all");
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true"); renderCases(b.dataset.f);
+}));
+
+// lightbox
+const lb = document.getElementById("lb");
+function openLb(src,title){
+  document.getElementById("lb-img").src = src; document.getElementById("lb-img").alt = title + " dashboard";
+  document.getElementById("lb-title").textContent = title;
+  if (lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+}
+document.getElementById("lb-close").onclick = ()=>lb.close();
+lb.addEventListener("click", e=>{ if(e.target===lb) lb.close(); });
+
+// contact
+(function(){
+  const box = document.getElementById("contactbox"), items = [];
+  if (CONTACT.email) items.push(`<li>Email: <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
+  if (CONTACT.linkedin) items.push(`<li>LinkedIn: <a href="${CONTACT.linkedin}">${CONTACT.linkedin.replace(/^https?:\/\//,"")}</a></li>`);
+  if (CONTACT.upwork) items.push(`<li>Upwork: <a href="${CONTACT.upwork}">${CONTACT.upwork.replace(/^https?:\/\//,"")}</a></li>`);
+  if (CONTACT.github) items.push(`<li>GitHub: <a href="${CONTACT.github}">${CONTACT.github.replace(/^https?:\/\//,"")}</a></li>`);
+  box.innerHTML = `<p style="max-width:48ch">Open to Amazon PPC and Account Manager roles. ${items.length ? "" : "Contact details are on my resume."}</p>` + (items.length ? `<ul>${items.join("")}</ul>` : "");
+})();
+</script>
+</body>
+</html>
