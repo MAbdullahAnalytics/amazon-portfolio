@@ -4,7 +4,7 @@
 
 **Muhammad** · Amazon PPC & Account Manager
 
-### [View the live portfolio](https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/)
+### [View the live portfolio](https://mabdullahanalytics.github.io/amazon-portfolio/)
 
 </div>
 
